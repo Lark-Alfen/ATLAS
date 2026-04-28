@@ -1,0 +1,9 @@
+streamlit
+openai
+pydub
+sounddevice
+scipy
+yt-dlp
+fpdf
+python-docx
+python-dotenv
