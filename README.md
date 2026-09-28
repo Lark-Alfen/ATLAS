@@ -16,9 +16,9 @@ ATLAS is a Streamlit app that transcribes and analyzes lecture audio, video, or 
 - Session history and validation panels
 - Artifacts stored per run (inputs and outputs)
 
-## Agent Pipeline (8 Agents)
+## Agent Pipeline
 
-ATLAS runs 8 agents in total: 4 worker agents that generate content and 4 validator agents that check quality.
+ATLAS has 4 worker agents that generate content and validator agents that check quality. By default only the summary is validated, to stay under Groq's rate limits (see `VALIDATED_TASKS` in `agents/__init__.py`).
 
 Worker agents:
 - Summarizer: writes the overall summary
@@ -26,7 +26,7 @@ Worker agents:
 - Key Points: extracts definitions, facts, methods, and tips
 - Quiz: generates MCQ and short-answer questions
 
-Validator agents (one per worker):
+Validator agents (defined in `agents/validators.py`):
 - Summary Validator
 - Overview Validator
 - Key Points Validator
@@ -34,7 +34,7 @@ Validator agents (one per worker):
 
 How it works:
 1. The transcript is sent to a worker agent for a task.
-2. The paired validator scores the output (1-10) and provides feedback.
+2. For validated tasks, the paired validator scores the output (1-10) and provides feedback.
 3. If the score is below the threshold, the worker retries using that feedback.
 4. This loop repeats up to the configured retry limit, and the best output is kept.
 5. Final results include validation scores shown in the UI and exports.
@@ -52,16 +52,16 @@ How it works:
 - Full transcript
   ↓
 ┌──────────────────────────────┐
-│ 🤖 Agent Manager (8 agents)  │
+│ 🤖 Agent Manager             │
 └──────────────────────────────┘
   ↓
 Summarizer → Summary Validator → retry if below threshold
   ↓
-Overview → Overview Validator → retry if below threshold
+Overview (direct)
   ↓
-Key Points → Key Points Validator → retry if below threshold
+Key Points (direct)
   ↓
-Quiz → Quiz Validator → retry if below threshold
+Quiz (direct)
   ↓
 📄 Export Layer
 ├── PDF
@@ -94,8 +94,8 @@ core/
   llm.py
   export.py
 agents/
+  __init__.py      # AgentManager
   agent_base.py
-  pipeline.py
   summarizer.py
   overview.py
   keypoints.py
@@ -163,4 +163,3 @@ artifacts/<source>/<timestamp>/{inputs,outputs}
 ## License
 
 MIT License.
-
