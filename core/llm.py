@@ -1,3 +1,8 @@
+# ─────────────────────────────────────────────
+#  ATLAS — LLM Client (Groq)
+#  Rate-limited chat completion wrapper.
+# ─────────────────────────────────────────────
+
 import time
 from openai import OpenAI
 from config import GROQ_API_KEY, GROQ_BASE_URL, LLM_MODEL

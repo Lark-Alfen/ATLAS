@@ -1,6 +1,5 @@
 # ─────────────────────────────────────────────
 #  ATLAS — Export Writers (PDF / Word / JSON)
-#  Updated to include quiz questions.
 #  PDF sanitized for Latin-1 encoding.
 # ─────────────────────────────────────────────
 

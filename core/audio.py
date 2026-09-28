@@ -3,7 +3,6 @@
 # ─────────────────────────────────────────────
 
 import os
-import threading
 import numpy as np
 import sounddevice as sd
 import yt_dlp as youtube_dl
