@@ -160,6 +160,10 @@ Each run is stored under:
 artifacts/<source>/<timestamp>/{inputs,outputs}
 ```
 
+## Future Scope
+
+- Enable all 4 validators so every worker output (summary, overview, key points, quiz) is scored and retried, for the full 8-agent pipeline. The validator classes already exist in `agents/validators.py`; they are held back only by Groq's rate limits.
+
 ## License
 
 MIT License.
