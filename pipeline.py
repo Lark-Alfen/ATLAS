@@ -1,5 +1,9 @@
+# ─────────────────────────────────────────────
+#  ATLAS — Processing Pipeline
+#  Input -> transcript -> agents -> export.
+# ─────────────────────────────────────────────
+
 import os
-import json
 from datetime import datetime
 
 from config import (
