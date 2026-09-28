@@ -13,7 +13,7 @@ GROQ_BASE_URL        = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v
 
 # ── Model Configuration ──
 WHISPER_MODEL        = "whisper-large-v3"
-LLM_MODEL            = "llama-3.3-70b-versatile"      
+LLM_MODEL            = "llama-3.3-70b-versatile"
 LLM_MODEL_LIGHT      = "llama-3.1-8b-instant"
 
 # ── Audio Configuration ──
@@ -48,4 +48,4 @@ ACCEPTED_FORMATS     = ["wav", "mp3", "m4a", "mp4", "avi", "mov"]
 # ── Transcript Limits (keep under Groq's 12k TPM) ──
 WORKER_CTX_CHARS     = 6000         # Max transcript chars sent to worker agents
 VALIDATOR_CTX_CHARS  = 3000         # Max transcript chars sent to validators
-AGENT_DELAY_SEC      = 15           # 15 seconds between calls to stay under rate limit
+AGENT_DELAY_SEC      = 15           # Seconds between agent calls to stay under rate limit
