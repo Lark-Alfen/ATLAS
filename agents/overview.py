@@ -25,7 +25,7 @@ class OverviewAgent(AgentBase):
                 "lectures easy to navigate."
             ),
             temperature=0.3,
-            model=LLM_MODEL_LIGHT, 
+            model=LLM_MODEL_LIGHT,
         )
 
     def execute(self, transcript, feedback=None):

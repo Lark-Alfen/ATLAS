@@ -6,7 +6,7 @@
 # ─────────────────────────────────────────────
 
 import time
-from config import VALIDATION_THRESHOLD, MAX_AGENT_RETRIES, AGENT_DELAY_SEC
+from config import MAX_AGENT_RETRIES, AGENT_DELAY_SEC
 
 from .summarizer import SummarizerAgent
 from .overview import OverviewAgent

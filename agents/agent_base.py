@@ -1,6 +1,10 @@
+# ─────────────────────────────────────────────
+#  ATLAS — Agent Base Class
+#  Shared prompt building and LLM call wrapper.
+# ─────────────────────────────────────────────
+
 from abc import ABC, abstractmethod
 from core.llm import call_llm
-from config import WORKER_CTX_CHARS, LLM_MODEL
 
 
 class AgentBase(ABC):
